@@ -27,8 +27,9 @@ def login():
             st.error("아이디 또는 비밀번호가 올바르지 않습니다.")
 
 def main_app():
-    #st.title(f"환영합니다, {st.session_state['username']}님!")
+    st.title(f"환영합니다, {st.session_state['username']}님!")
     st.markdown("""
+    ## 권건우 2022203023
     ## 주린이를 위한 여정을 같이 떠나봅시다
     """)
     #사이드 바
@@ -44,15 +45,33 @@ def main_app():
     tab1, tab2, tab3 = st.tabs(["1번문제", "2번문제", "3번문제"])
     with tab1:
         st.markdown("### 새로 취임한 연준의장의 이름은?")
-        st.text_input("1번 답")
+        answer1 = st.text_input("1번 답")
+        if(st.button("1번 채점")):
+            correct_answer1 = "캐빈워시"
+            if answer1.strip() == correct_answer1:
+                st.success("정답")
+            else:
+                st.error("오답")
 
     with tab2:
         st.markdown('### ETF란 무엇인지 대략적으로 서술하시오')
-        st.text_input("2번 답")
+        answer2 = st.text_input("2번 답")
+        if(st.button("2번 채점")):
+            correct_answer2 = "Exchange Traded Fund"
+            if answer2.strip() == correct_answer2:
+                st.success("정답")
+            else:
+                st.error("오답")
     
     with tab3:
         st.markdown('### 현재 나스닥 종합지수의 값을 쓰시오')
-        st.text_input("3번 답")
+        answer3 = st.text_input("3번 답")
+        if(st.button("3번 채점")):
+            correct_answer3 = "26000"
+            if answer3.strip() == correct_answer3:
+                st.success("정답")
+            else:
+                st.error("오답")
 
     if show_answer:
         st.code("""
@@ -78,7 +97,7 @@ def main_app():
 if "logged_in" not in st.session_state:
     st.session_state["logged_in"] = False
 
-LOGIN_FLAG = True
+LOGIN_FLAG = False
 
 # 로그인 상태에 따라 화면 분기
 if st.session_state["logged_in"] or LOGIN_FLAG:
